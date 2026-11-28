@@ -339,13 +339,15 @@ function finial(b,eave,r,crownRadius,crownY){
 }
 
 const upperRailOffset=1.12;
-function storey(b,w,d,y,h,bays,kind,{centralRow=0,outerFace=null,bracketScale=1.01,bayWidths}={}){
+function storey(b,w,d,y,h,bays,kind,{centralRow=0,outerFace=null,bracketScale=1.01,bayWidths,access}={}){
   const widths=bayWidths??Array(bays).fill(w/bays),axes=[-w/2];
   for(const width of widths)axes.push(axes.at(-1)+width);
   const gate=kind==='gate', upper=kind==='upper';
   b.box(mat.beam,0,y+h+.16,0,w+.16,.36,d+.15);
   b.box(mat.shade,0,y+h+.92,0,w-1.0,1.7,d-1.0);
-  if(!gate){
+  if(access){
+    cornerRoom(b,w,d,y,h,access.doorFace);
+  }else if(!gate){
     b.box(mat.wall,0,y+h*.47,0,w-1.35,h*.94,d-1.5);
   }
   for(const f of [0,2])b.face(f,d/2,()=>{
@@ -359,7 +361,7 @@ function storey(b,w,d,y,h,bays,kind,{centralRow=0,outerFace=null,bracketScale=1.
           b.box(f===outerFace?mat.precinctRed:mat.wall,cell,y+h*.47,-.42,pitch-.44,h*.94,.64);
           b.box(mat.timber,cell,y+.55,-.03,pitch-.4,.24,.22);
         }
-      }else pane(b,cell,y+.12,-.69,pitch*.68,h*.82,i%2===1,false);
+      }else if(f!==access?.doorFace||i!==1)pane(b,cell,y+.12,-.69,pitch*.68,h*.82,i%2===1,false);
     }
     b.box(mat.beam,0,y+h-.13,0,w+.67,.58,.56);
     for(let i=0;i<bays;i++)b.box(mat.band,axes[i]+widths[i]/2,y+h-.12,.30,widths[i]-.18,.33,.065);
@@ -372,7 +374,13 @@ function storey(b,w,d,y,h,bays,kind,{centralRow=0,outerFace=null,bracketScale=1.
     for(const end of [-1,1])b.bracket(end*d/2,y+h,0,bracketScale,false,end);
     if(gate)b.box(mat.wall,0,y+h*.48,-.4,d-.59,h*.96,.68);
     b.box(mat.beam,0,y+h-.13,0,d+.54,.58,.56);
-    if(upper)rail(b,0,y,upperRailOffset,d+2*upperRailOffset,false,false);
+    if(upper){
+      const end=d/2+upperRailOffset;
+      if(f===access?.stairFace){
+        for(const [lo,hi] of [[-end,access.offset-access.half],[access.offset+access.half,end]])
+          rail(b,(lo+hi)/2,y,upperRailOffset,hi-lo,false,false);
+      }else rail(b,0,y,upperRailOffset,2*end,false,false);
+    }
   });
   const reach=.84*bracketScale,seat=y+h+1.55*bracketScale;
   for(let f=0;f<4;f++){
@@ -776,6 +784,69 @@ function cloisterGate(parent,side,halfOpening){
   a.roof(0,0,eave,width,depth,width,0,rise,{lift,gable:true,ends:true,tileFaces:true});
   return a.finish();
 }
+function cornerRoom(b,w,d,floor,h,doorFace){
+  const width=w-1.35,depth=d-1.5,thick=.23,height=h*.94,opening=1.82,head=2.30;
+  const side=(width-opening)/2;
+  b.face(doorFace,depth/2,()=>{
+    for(const s of [-1,1]){
+      b.box(mat.wall,s*(width-side)/2,floor+height/2,-thick/2,side,height,thick);
+      b.box(mat.wall,s*(width-thick)/2,floor+height/2,-depth/2,thick,height,depth-2*thick);
+    }
+    b.box(mat.wall,0,floor+(head+height)/2,-thick/2,opening,height-head,thick);
+    b.box(mat.wall,0,floor+height/2,-depth+thick/2,width,height,thick);
+  });
+  const frame=new T.Group();
+  frame.position.set(0,floor,Math.cos(doorFace*Math.PI/2)*depth/2);
+  frame.rotation.y=doorFace*Math.PI/2;b.root.add(frame);
+  courtDoor(frame,0,{width:opening,threshold:.10,head,jamb:.15,angle:76});
+}
+
+// A conjectural courtyard stair. Local +Z runs downhill parallel to the enclosure.
+function cornerStairs(parent,w,floor,access){
+  const yaw=access.stairFace*Math.PI/2,deckEdge=w/2+upperRailOffset+.20;
+  const b=new Builder(parent,'角楼登梯',Math.sin(yaw)*deckEdge,-Math.sin(yaw)*access.offset,yaw);
+  const half=access.half,landing=1.4,risers=36,rise=floor/risers,going=.28,board=.10;
+  const steps=risers-1,end=landing+steps*going,width=2*half+.13;
+  for(let i=0;i<5;i++)b.box(mat.fascia,0,floor-board/2,(i+.5)*landing/5,width,board,landing/5);
+  // Notch each carriage to the underside of every tread, including the low toe.
+  const shape=new T.Shape();shape.moveTo(landing,floor-rise-board);
+  for(let n=1;n<=steps;n++){
+    const z=landing+n*going,top=floor-n*rise;
+    b.box(mat.fascia,0,top-board/2,z-going/2,width,board,going);
+    shape.lineTo(z,top-board);
+    if(n<steps)shape.lineTo(z,top-rise-board);
+  }
+  shape.lineTo(end,.01);shape.lineTo(end-going,.01);shape.lineTo(landing,floor-.57);shape.closePath();
+  const carriage=new T.ExtrudeGeometry(shape,{depth:.18,bevelEnabled:false});
+  carriage.translate(0,0,-.09);carriage.name='登梯锯齿斜梁';
+  for(const s of [-1,1]){
+    b.piece(carriage,mat.beam,s*(half-.06),0,0,1,1,1,-Math.PI/2);
+    b.box(mat.beam,s*(half-.06),floor-board-.13,landing/2,.18,.26,landing);
+    for(const [offset,size] of [[.38,.085],[1.01,.13]]){
+      b.stick(mat.rail,[s*half,floor+offset,-.20],[s*half,floor+offset,landing],size,true);
+      b.stick(mat.rail,[s*half,floor+offset,landing],[s*half,rise+offset,end],size,true);
+    }
+    for(const z of [-.20,landing-.06])b.box(mat.rail,s*half,floor+.505,z,.135,1.01,.135);
+    for(const n of [5,10,15,20,25,30,35]){
+      const z=landing+n*going-.07,y=floor-n*rise;
+      b.box(mat.rail,s*half,y+.52,z,.135,1.04,.135);
+    }
+  }
+  for(const n of [0,12,24]){
+    const z=landing+n*going,underside=floor-n*rise-(n===0?.36:.54);
+    b.box(mat.beam,0,underside-.11,z,width+.12,.22,.23);
+    for(const s of [-1,1]){
+      const x=s*(half-.06);
+      b.box(mat.stone,x,.09,z,.47,.18,.47);
+      b.col(mat.timber,x,.18,z,.24,underside-.22-.18);
+      b.stick(mat.beam,[s*(half-.06),underside-.82,z], [s*.27,underside-.20,z],.13,true);
+      const seat=n===0?floor-.30:floor-n*rise+.70*rise/going-.48;
+      b.stick(mat.beam,[x,underside-1.05,z],[x,seat,z-.70],.14,true);
+    }
+  }
+  b.finish();
+}
+
 // Continuous framed floor from the top of the earthen platform to the rail feet.
 function cornerGallery(parent,w,d,floor){
   const deck=new Builder(parent,'角楼平坐'),edge=upperRailOffset+.20;
@@ -861,7 +932,9 @@ function perimeter(scene){
     const plinthHeight=cornerGallery(a.root,width,depth,floor);
     cornerPlinth(a,plinthHeight);
     const postHeight=2.8,bracketScale=.84;
-    storey(a,width,depth,floor,postHeight,3,'upper',{bracketScale});
+    const access={stairFace:sx<0?1:3,offset:-sx*sz*2.05,half:.91,doorFace:sz>0?2:0};
+    storey(a,width,depth,floor,postHeight,3,'upper',{bracketScale,access});
+    cornerStairs(a.root,width,floor,access);
     a.roof(0,0,10.73,11.6,10.2,3,0,2.8,{ends:true});a.finish();
   }
   b.finish();
