@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {Builder,roofSurfaceY} from './build.js';
+import {Builder,roofSurfaceY,squareProfile} from './build.js';
 import {mat} from './materials.js';
 import {site,stages,westGate,southGate,hallPlan,monasticCourts} from './spec.js';
 import {windBell,doorBell} from './bells.js';
@@ -185,8 +185,10 @@ export function pagoda(scene) {
     const {span,column,assembly}=stages[level],r=span/2,top=floor+column;
     const next=top+assembly, eave=top+(level===8?2.95:2.22), over=level===0?3.15:2.8;
     const reach=over-.56,seat=eave-.58,scale=level===8?1.16:1.06;
-    const upperR=level<8?stages[level+1].span/2-.36:.05;
-    const roofRise=level<8?1.90:site.finialBase-eave;
+    // On the ninth roof the four pitches terminate at the square foot shown
+    // in the finial reconstruction plate. Take its level on the original pitch.
+    const upperR=level<8?stages[level+1].span/2-.36:(r+over)*.275;
+    const roofRise=level<8?1.90:roofSurfaceY(eave,site.finialBase-eave,0,0,1-upperR/(r+over))-eave;
     const wallR=r-.64, panelH=column*.94;
     b.box(level===0?mat.redPlaster:mat.plaster,0,floor+panelH/2,0,wallR*2,panelH,wallR*2);
     b.box(mat.beam,0,top-.30,0,span+.55,.64,span+.55);
@@ -263,8 +265,8 @@ export function pagoda(scene) {
         b.box(mat.end,0,next-.82,.15,upperR*2,.15,.26);
       });
     }else {
-      b.roof(0,0,eave,span+2*over,span+2*over,.1,.1,site.finialBase-eave,{lift:.42,bells:true});
-      finial(b,eave,span/2+over);
+      b.roof(0,0,eave,span+2*over,span+2*over,upperR*2,upperR*2,roofRise,{lift:.42,bells:true});
+      finial(b,eave,r+over,upperR,eave+roofRise);
     }
     floor=next;
   }
@@ -292,16 +294,25 @@ function lotusPetal(){
   g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();g.name='刹座仰莲瓣';return g;
 }
 const petal=lotusPetal();
-function finial(b,eave,r){
+function finial(b,eave,r,crownRadius,crownY){
   const base=site.finialBase,h=site.summit-base;
-  for(const [offset,width,depth] of [[-.18,4.35,.39],[.15,3.96,.28],[.39,3.72,.20],[.84,3.31,.72],[1.30,3.60,.20]]){
-    b.box(mat.gilt,0,base+offset,0,width,depth,width);
-  }
-  b.piece(lathe([[1.66,1.36],[1.60,1.54],[1.12,1.71],[1.04,1.88],[1.16,2.02],[1.50,2.14],
-    [1.51,2.28],[1.30,2.37],[1.09,2.49],[.82,2.57]]),mat.gilt,0,base,0,1,1,1);
+  // The apron laps over both the last tile courses and the four hip caps.
+  // Width and moulding proportions are estimated from the front-view plate.
+  const footWidth=2*(crownRadius+.19),bed=crownY-base;
+  const courses=[
+    [bed-.31,.99],[bed+.12,1],[bed+.29,1],[bed+.33,.985],
+    [bed+.36,.87],[bed+.42,.86],[bed+1.19,.86],[bed+1.26,.84],
+    [bed+1.29,.68],[bed+1.44,.68],[bed+1.50,.64],
+    [bed+1.69,.58],[0,.50],[.98,.47],[1.08,.48],
+    [1.16,.54],[1.33,.54],[1.40,.52],
+  ];
+  const foot=squareProfile('塔刹方座',courses.map(([y,w])=>[y,w*footWidth,.009]));
+  b.piece(foot,mat.finialFoot,0,base,0,1,1,1);
+  b.piece(lathe([[1.70,1.37],[1.68,1.48],[1.46,1.56],[1.32,1.68],[1.27,1.83],
+    [1.36,1.95],[1.57,2.06],[1.62,2.18],[1.59,2.25],[1.39,2.35],[.86,2.67],[.56,2.90],[0,2.90]]),mat.gilt,0,base,0,1,1,1);
   for(let j=0;j<8;j++){
-    b.piece(petal,mat.gilt,0,base+2.13,0,1,1,1,j*Math.PI/4);
-    b.piece(petal,mat.gilt,0,base+2.22,0,.81,.73,.80,(j+.5)*Math.PI/4);
+    b.piece(petal,mat.gilt,0,base+2.13,0,1.30,1.15,1.30,j*Math.PI/4);
+    b.piece(petal,mat.gilt,0,base+2.22,0,1.04,.83,1.04,(j+.5)*Math.PI/4);
   }
   b.ball(mat.gilt,0,base+3.79,0,2.16,2.26,2.16);
   b.piece(lathe([[.74,4.34],[.68,4.70],[.45,4.84],[.44,5.01],[.69,5.09],[.62,5.28],

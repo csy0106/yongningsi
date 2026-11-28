@@ -66,9 +66,9 @@ function fittedArm(length,depth,side,pivot=0,returnMitre=false,backReach=Infinit
   g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.computeVertexNormals();
   jointArms.set(key,g);return g;
 }
-// Unit square timber with clipped arrises. Each ring gives height, width and
+// Square section with clipped arrises. Each ring gives height, width and
 // the fraction cut from each corner. Independent faces retain the tool planes.
-function shapedTimber(name,rings){
+export function squareProfile(name,rings){
   const v=[],uv=[],indices=[];
   const outline=([y,w,c])=>{
     const r=w/2,k=r-w*c;
@@ -88,8 +88,8 @@ function shapedTimber(name,rings){
   const g=new T.BufferGeometry();g.name=name;g.setAttribute('position',new T.Float32BufferAttribute(v,3));
   g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();return g;
 }
-const railPost=shapedTimber('削棱望柱',[[0,1,.045],[.88,1,.045],[.93,1,.12],[.985,.69,.16],[1,.45,.16]]);
-const douBody=shapedTimber('斗身',[[0,.66,.055],[.18,.68,.055],[.50,.96,.045],[.66,1,.045]]);
+const railPost=squareProfile('削棱望柱',[[0,1,.045],[.88,1,.045],[.93,1,.12],[.985,.69,.16],[1,.45,.16]]);
+const douBody=squareProfile('斗身',[[0,.66,.055],[.18,.68,.055],[.50,.96,.045],[.66,1,.045]]);
 const forkArm=(()=>{
   const s=new T.Shape();
   s.moveTo(-.54,0);s.lineTo(-.11,.72);s.lineTo(.11,.72);s.lineTo(.54,0);

@@ -150,6 +150,7 @@ export const mat={
   lacquer:standard(0x9c3828,{map:grain,bumpMap:grain,bumpScale:.003,roughness:.49}), rail:standard(0x99472e,{map:grain,roughness:.61}),
   end:standard(0xc48a5e), dark:standard(0x322a23), bronze:standard(0xb99a51,{metalness:.70,roughness:.39}),
   gilt:standard(0xe6b660,{metalness:.75,roughness:.31}), iron:standard(0x534d40,{metalness:.62}),
+  finialFoot:standard(0xd9aa61,{roughnessMap:bronzeSkin,metalness:.72,roughness:.52}),
   bellMetal:standard(0xbe995f,{map:bronzeSkin,metalness:.79,roughness:.41,bumpMap:bronzeSkin,bumpScale:.006}),
   bellEdge:standard(0xdab876,{metalness:.78,roughness:.28}), bellInside:standard(0x685339,{metalness:.70,roughness:.53}),
   cover:standard(0x7e8182,{map:firedClay,bumpMap:firedClay,bumpScale:.014,roughness:.76}),
