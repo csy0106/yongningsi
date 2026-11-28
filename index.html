@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#212822"><title>洛阳永宁寺 · 北魏建筑复原</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<link rel="preload" href="./assets/sky-background.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="./assets/sky-light.hdr" as="fetch" crossorigin="anonymous">
+<link rel="modulepreload" href="./vendor/three.core.js">
+<link rel="modulepreload" href="./vendor/three.module.js">
+</head>
+<body>
+<main id="viewport" aria-label="可旋转的永宁寺三维复原模型">
+  <img id="opening" src="./assets/opening.webp" alt="" fetchpriority="high" elementtiming="temple-preview">
+</main>
+<header class="masthead">
+  <div class="identity">
+    <small>北魏 / 洛阳</small>
+    <span class="seal" aria-hidden="true">洛<br>陽</span>
+    <h1>永宁寺</h1>
+  </div>
+  <div class="actions"><button id="research" aria-haspopup="dialog" aria-controls="notes"><span class="book-mark" aria-hidden="true"></span>营造考据</button><button id="expand" aria-label="进入全屏" title="进入全屏"><span class="frame-mark" aria-hidden="true"></span></button></div>
+  <p class="site-intro">永宁寺塔，北魏洛阳城内的标志性建筑，始建于熙平元年（516年），由笃信佛法的灵太后胡氏主持修建，是供皇帝、太后礼佛的场所，总高153.31米，是中国古代第一高塔、世界古代史上最高大的木构高层建筑 ，被誉为“天下第一塔” ，位列东方四大奇迹之一、世界第八大奇迹。</p>
+</header>
+<p id="loading" role="status">正在载入寺院全景…</p>
+<footer>
+  <div class="view-info"><section aria-live="polite" aria-atomic="true"><h2 id="view-title">西南望永宁</h2><p id="view-caption">西南望寺，南门三重。越门而北，九级浮图当其轴。</p></section><span class="gesture"><span class="mouse-hint">拖动环视　·　滚轮缩放　·　右键平移</span><span class="touch-hint">单指环视　·　双指缩放或平移</span></span></div>
+  <div class="view-bar"><button id="open-atlas" aria-haspopup="dialog" aria-controls="atlas" disabled><span class="catalog-mark" aria-hidden="true"></span>游观图目</button><nav id="views" aria-label="常用视角"></nav></div>
+</footer>
+<dialog id="atlas" aria-labelledby="atlas-title">
+  <div class="dialog-head"><h2 id="atlas-title">游观图目</h2><button id="close-atlas" class="close-folio" aria-label="关闭游观图目">合卷</button></div>
+  <div class="folio-scroll atlas-groups" id="atlas-groups"></div>
+</dialog>
+<dialog id="notes" aria-labelledby="notes-title"><div class="dialog-head"><h2 id="notes-title">营造考据</h2><select id="chapter" aria-label="跳至考据篇目"><option value="">篇目</option></select><button id="close" class="close-folio" aria-label="关闭营造考据">合卷</button></div>
+<article class="paper folio-scroll"><h2>北魏洛阳永宁寺</h2><p class="lead">本图追摹永宁寺自熙平元年（516年）始建，至永熙三年（534年）火毁前的形貌。下文尺寸均以米计，东西为 X 轴，北向为 −Z。</p>
+<h3>遗址尺度</h3><p>院墙按东西 212 米、南北 301 米布置。塔心至南墙轴 120.7 米、至北墙轴 180.3 米。地基图版中约百米见方的范围为地下夯土基础。木塔青石包边台基长宽各 38.2 米，高 2.2 米，四面正中设登台通道。1994 年调查还记录了西门柱位、三门道及白土墙面。</p>
+<h3>台阶与周栏</h3><p>钱国祥记载，木塔东面踏道长约 8.3 米、宽约 4.5 米，两侧有包石，台基周围还出土了石栏板残片。模型按此确定东面踏道的外廓，其余三面依对称关系复原。十四级踏面每级高约 15.7 厘米、深约 59.3 厘米，级数与石栏花样依参考图推定。</p>
+<h3>南门台基与柱网</h3><p>南门台基约东西 45.5 米、南北 19.1 米、高 1.2 米。三排二十四个础坑限定七开间、两进深的底层柱网：中间五间各 5.6 米，两尽间各 4.95 米，前后进深各 6.85 米。模型的三条门道接门外石桥，向寺内下阶，桥形与内阶级数为推定。</p>
+<h3>木塔上部</h3><p>采用王贵祥以魏尺 0.2728 米推演的楼阁式方案。九层由下而上收分，首层檐柱通面阔约 29.46 米，十一间中，两端为窄尽间。模型将外地坪至刹顶定为 153.31 米。上部标高、平坐、铺作及刹座属于研究复原。</p>
+<p>《洛阳伽蓝记》记塔的每一面有三户六窗。依正立面参考图，门楣以上作固定木板，门扇从首层约 4.12 米逐层收至九层约 2.75 米。窗头与门上板框相齐。檐下逐间设人字栱，两足坐在横枋上，栱顶经承托木件接上枋。门高和檐下构件的尺寸均为据图推定。</p>
+<p>历代记载与现代研究对塔高各有估算。“天下第一塔”等称谓，见于后人对永宁寺塔的赞誉。</p>
+<h3>柱头铺作与屋盖</h3><p>佛殿的柱头设皿板和栌斗，沿檐面的栱承枋，向外出跳的栱托住檐部。转角的两向栱与斜栱落在同一柱头。下檐在上层柱外收口，上檐的椽按檩位分段，角部的短椽收至角梁。形态参考龙门古阳洞仿木龛和薛怀吉墓构件。《营造法式》卷四、五用于核对构件名称、放置方向及檩椽关系。</p>
+<p>木塔采用王贵祥图十八的推测方案，檐下三跳、平坐下一跳。佛殿的出跳尺度、榫口和内部梁架缺少本址实测资料。桥栏和殿台木栏的望柱采用一木削棱收顶，具体轮廓为设计推定。</p>
+<h3>风铎与门饰</h3><p>《洛阳伽蓝记》记九层檐角、四道系索及十一重承露盘均悬铎，上下合计 130 枚。遗址调查另有风铎残片记录。模型取檐角 36 枚、系索 20 枚、盘缘 74 枚，分配和铃形属推定。门扉小饰依所用文本另作五行金铃，合计 5,400 枚，其他传本有“金钉”异文。</p>
+<h3>西门柱网与门外青槐</h3><p>西门按调查原页设七开间，每间 3.9 米，进深内间 6.8 米、外间 5.5 米，东门镜像推定。四门外的槐树有文献依据，原树高度失载。模型以可供行人借荫的成树表现，取约 15–20.5 米。</p>
+<h3>墙色与角楼</h3><p>1994 年调查在西院墙发现白土抹面与红彩痕迹，杨泓据发掘报告描述院墙外表白底施朱。模型据此将四面院墙外侧复原为哑光朱色。南门址堆积中也发现朱色石灰墙皮，其原位置尚难判定。南门底层朝外的柱间墙暂用朱色，东西门据此类推。佛殿墙面取暖白，色调属推定。</p>
+<p>西南角勘查见长方形夯土台基，夯筑地基残高约 1.8 米。砖瓦、烧土等出于台基上方堆积，台壁饰面未明。图中台高、浅色抹面及台顶木楼均属推定，其余三角据此类推。木塔首层檐墙另有外皮施朱记录。</p>
+<h3>门殿鸱尾</h3><p>侧面羽棱参照永宁寺出土鸱尾残片。向脊内回卷的轮廓与根部厚薄，参考龙门窟檐及北朝同类器物补全。各屋脊的具体尺寸和扣瓦做法为推定。</p>
+<h3>图像取舍</h3><div id="references" class="reference-grid"></div>
+<p>无用研究社的院落范围图在侧门以北画五院、以南画三院。模型据此在东西两侧各设八院。《洛阳伽蓝记》记“僧房楼观，一千余间”，具体院数与各院房数仍属推定。</p>
+<p>钱国祥记录塔北的地下夯土基础约东西 54 米、南北 25 米，推定为佛殿基址。模型据此确定台基平面，按院落范围图估算下檐外缘为 64 × 31.5 米。斜视参考图显示上下两道檐口和檐下柱廊，模型据图采用重檐庑殿顶。外圈设二十六根檐柱，柱内为四面贯通的廊道。《洛阳伽蓝记》称佛殿“形如太极殿”，具体檐数、柱数和高度仍属推定。</p>
+<p>院落范围图与鸟瞰图把殿前道路画成左右两支。模型在各支路尽头设十一级石阶，东西侧廊末段各以八级石阶接上殿台。踏步形式与级数为复原取值。发掘简报所记四面居中的慢道位于木塔台基。</p>
+<p>佛殿台缘的朱色木栏依所附鸟瞰图复原。扶手高约 0.94 米，随踏道转下，各入口留出通行宽度。《洛阳伽蓝记》记四门外有水。南门桥依斜视图采用低拱、宽桥面与分道栏杆。东西门与北门的小桥取灰石板铺面，铺装材料及桥身构造均属推定。</p>
+<p>正视图和展陈模型照片用于比对平坐、出檐、筒瓦和悬铎比例。斜视图参考朱柱、墙面和殿门体量。佛殿上部、僧房排列、桥梁和地表铺装均含推定。</p>
+<h3>廊门、僧院门与北门</h3><p>塔院两侧门屋的位置依据院落示意图。洛阳太极东堂附近的小型院门遗址有单门道、门限及门砧遗迹，为复原提供同城类比。模型中塔院廊门设双扇板门、两侧隔墙和前后柱列，门框净宽 4.00 米，槛顶至楣底 3.50 米。僧院小门相应取 2.50 米和 2.56 米。两类门的原高和扇样均无本址实测数据。</p>
+<p>《洛阳伽蓝记》称北门一道、不施屋、似乌头门。模型用伸出横额的双柱和深色柱帽；门扇上设直棂、下为拼板，参照后世《营造法式》的同名门制推拟。门框净宽 4.66 米、净高 4.30 米为展示取值。</p>
+<h3>塔院松柏</h3><p>杨衒之记寺内树木枝叶“扶疏拂檐”。模型在塔院东、西各设十二株松柏，以横展的松枝和较窄的柏冠分组配置，留出门前横道和绕塔石路。原寺的树高、株数与单株位置未详。</p>
+<details><summary>补充参考图版（十张）</summary><div id="supplements" class="reference-grid"></div><p>王贵祥讲座海报用于核对层间收分。无用研究社图版用于比对莲瓣刹座、平坐与转角铺作。薛怀吉墓与库狄回洛墓分别提供北魏石构件、北齐木构件的类比。塔心夯土与内圈柱网见图中推测方案。</p></details>
+<h3>资料出处</h3><ol><li><a href="https://repository.nabunken.go.jp/dspace/bitstream/11177/997/1/BB04047812_208_227.pdf" target="_blank" rel="noopener">奈良文化财研究所收录的汉魏洛阳城佛寺研究</a></li>
+<li><a href="https://repository.nabunken.go.jp/dspace/bitstream/11177/5227/1/AN00181387_1995_2_3.pdf" target="_blank" rel="noopener">玉田芳英、次山淳《北魏洛陽城永寧寺址の調査》</a></li>
+<li><a href="https://www.scribd.com/document/968336271/汉魏洛阳城初步勘查" target="_blank" rel="noopener">中国科学院考古研究所洛阳工作队《汉魏洛阳城初步勘查》</a></li>
+<li><a href="https://www.fjdh.cn/wumin/2010/11/065153133552.html" target="_blank" rel="noopener">杨泓《中国南朝对百济佛教文化的影响》中的永宁寺院墙记述</a></li>
+<li><a href="https://m.thepaper.cn/newsDetail_forward_20252956" target="_blank" rel="noopener">王贵祥《北魏洛阳永宁寺塔可能原状再探讨》</a></li>
+<li><a href="https://www.cnacs.net.cn/14/202407/6207.html" target="_blank" rel="noopener">莫阳《北魏洛阳永宁寺泥塑初探》</a></li>
+<li>李诫《营造法式》<a href="https://zh.wikisource.org/zh-hans/營造法式/第四卷" target="_blank" rel="noopener">卷四·栱、枓与铺作</a>、<a href="https://zh.wikisource.org/zh-hans/營造法式/第五卷" target="_blank" rel="noopener">卷五·梁、椽与举折</a></li>
+<li><a href="https://s.zhangyue.com/read?anchorId=&amp;appId=fd35cb24&amp;bid=13117973&amp;cid=20&amp;rentId=103774" target="_blank" rel="noopener">梁思成《中国建筑史》魏、齐石窟仿木形象与龙门古阳洞柱头、转角</a></li>
+<li><a href="https://www.sohu.com/a/198920371_199807" target="_blank" rel="noopener">钱国祥《北朝佛寺木塔的比较研究》，《中原文物》2017 年第 4 期</a></li>
+<li><a href="https://zh.wikisource.org/zh-hant/洛陽伽藍記/卷一" target="_blank" rel="noopener">杨衒之《洛阳伽蓝记》卷一·永宁寺</a></li>
+<li><a href="https://k.sina.cn/article_2145932192_7fe853a001900gcbp.html" target="_blank" rel="noopener">钱国祥《汉魏洛阳城城门与宫院门的考察研究》，图八、九</a></li>
+<li><a href="https://www.shidianguji.com/book/JZ004/chapter/1l6pcmsnreg4j" target="_blank" rel="noopener">李诫《营造法式》卷六·乌头门</a></li>
+<li><a href="https://www.iplant.cn/frps/pdf/40/092.PDF" target="_blank" rel="noopener">《中国植物志》槐</a></li>
+<li><a href="https://finley.wang/publication/chiwei1.pdf" target="_blank" rel="noopener">王子奇《北朝隋唐时期鸱尾发展中的几个问题》图七、图十至十三</a></li></ol>
+</article></dialog>
+<script type="module" src="./src/main.js"></script>
+</body></html>

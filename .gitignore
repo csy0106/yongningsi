@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+Thumbs.db
+.DS_Store
+
+# Individual camera captures can be regenerated with preview/check.mjs.
+/preview/*.jpg
+!/preview/visual-review.jpg
+!/preview/viewer.jpg
+!/preview/viewer-mobile.jpg
+!/preview/viewer-atlas.jpg
+!/preview/viewer-notes.jpg
+!/preview/pagoda-doors.jpg
+!/preview/pagoda-eave-forks.jpg
+!/preview/finial.jpg
+
+# Unused local reference downloads.
+/14908ef01bac29d657adaa984aeefa65.png
+/imageProxy.jpg
+/src=http_*
